@@ -1,0 +1,20 @@
+Message stats for scenario BatonRelay_run15
+sim_time: 43200.1000
+created: 1462
+started: 28310
+relayed: 9879
+aborted: 18430
+dropped: 7645
+removed: 0
+delivered: 882
+delivery_prob: 0.6033
+response_prob: 0.0000
+overhead_ratio: 10.2007
+latency_avg: 6352.5918
+latency_med: 5554.5000
+hopcount_avg: 1.6859
+hopcount_med: 2
+buffertime_avg: 10568.6429
+buffertime_med: 11547.8000
+rtt_avg: NaN
+rtt_med: NaN

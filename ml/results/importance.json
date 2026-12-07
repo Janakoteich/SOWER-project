@@ -1,0 +1,36 @@
+{
+ "B": {
+  "wifi_share": 0.7876199944310636,
+  "ble_share": 0.21238000556893638,
+  "b_model_share": 0.0,
+  "top10": {
+   "wifi_L_n": 0.6587,
+   "ble_S_n": 0.1386,
+   "wifi_L_rssi_std": 0.0541,
+   "ble_L_rssi_mean": 0.0306,
+   "wifi_L_dur": 0.0247,
+   "wifi_L_rssi_mean": 0.0218,
+   "ble_L_rssi_std": 0.0136,
+   "ble_L_n": 0.0091,
+   "wifi_S_n": 0.0088,
+   "ble_S_rssi_mean": 0.0064
+  }
+ },
+ "M": {
+  "wifi_share": 0.49646225177797143,
+  "ble_share": 0.3932312171761401,
+  "b_model_share": 0.11030653104588854,
+  "top10": {
+   "wifi_L_n": 0.2315,
+   "ble_S_n": 0.1822,
+   "b": 0.1103,
+   "wifi_L_rssi_mean": 0.0767,
+   "wifi_L_rssi_std": 0.0529,
+   "wifi_L_dur": 0.0496,
+   "ble_L_rssi_mean": 0.0493,
+   "wifi_S_n": 0.0381,
+   "ble_S_rssi_mean": 0.0351,
+   "ble_L_n": 0.0302
+  }
+ }
+}

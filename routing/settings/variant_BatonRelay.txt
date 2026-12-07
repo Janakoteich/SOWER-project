@@ -1,0 +1,3 @@
+Scenario.name = BatonRelay_run%%MovementModel.rngSeed%%
+Group.router = BatonRelayRouter
+BatonRelayRouter.mode = oracle

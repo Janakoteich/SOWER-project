@@ -1,0 +1,118 @@
+## BatonRelay evaluation scenario (Section 5.2 of the article).
+## Helsinki map of ONE; 134 nodes: 80 pedestrians, 40 cars, 8 fixed nodes and
+## 6 buses modelled as the trams of the ONE reference scenario (fixed routes,
+## second 10 Mbit/s / 1000 m interface). 20 runs: run k uses
+## MovementModel.rngSeed = k and traffic prefix Rk_ for every protocol.
+
+Scenario.simulateConnections = true
+Scenario.updateInterval = 0.1
+Scenario.endTime = 43200
+
+btInterface.type = SimpleBroadcastInterface
+btInterface.transmitSpeed = 250k
+btInterface.transmitRange = 10
+
+highspeedInterface.type = SimpleBroadcastInterface
+highspeedInterface.transmitSpeed = 10M
+highspeedInterface.transmitRange = 1000
+
+Scenario.nrofHostGroups = 7
+Group.movementModel = ShortestPathMapBasedMovement
+Group.waitTime = 0, 120
+Group.nrofInterfaces = 1
+Group.interface1 = btInterface
+Group.msgTtl = 300
+
+# Pedestrians P1
+Group1.groupID = p
+Group1.nrofHosts = 40
+Group1.bufferSize = 5M
+Group1.speed = 0.5, 1.5
+# Pedestrians P2
+Group2.groupID = p
+Group2.nrofHosts = 40
+Group2.bufferSize = 10M
+Group2.speed = 0.5, 1.5
+# Cars C1
+Group3.groupID = c
+Group3.nrofHosts = 40
+Group3.bufferSize = 50M
+Group3.speed = 2.7, 13.9
+Group3.okMaps = 1
+# Buses B1: the 6 trams of the ONE default scenario (3 lines x 2 vehicles),
+# following fixed tram routes and carrying a second long-range interface
+Group4.groupID = b
+Group4.nrofHosts = 2
+Group4.bufferSize = 200M
+Group4.movementModel = MapRouteMovement
+Group4.routeFile = data/tram3.wkt
+Group4.routeType = 1
+Group4.waitTime = 10, 30
+Group4.speed = 7, 10
+Group4.nrofInterfaces = 2
+Group4.interface1 = btInterface
+Group4.interface2 = highspeedInterface
+Group6.groupID = b
+Group6.nrofHosts = 2
+Group6.bufferSize = 200M
+Group6.movementModel = MapRouteMovement
+Group6.routeFile = data/tram4.wkt
+Group6.routeType = 2
+Group6.waitTime = 10, 30
+Group6.speed = 7, 10
+Group6.nrofInterfaces = 2
+Group6.interface1 = btInterface
+Group6.interface2 = highspeedInterface
+Group7.groupID = b
+Group7.nrofHosts = 2
+Group7.bufferSize = 200M
+Group7.movementModel = MapRouteMovement
+Group7.routeFile = data/tram10.wkt
+Group7.routeType = 2
+Group7.waitTime = 10, 30
+Group7.speed = 7, 10
+Group7.nrofInterfaces = 2
+Group7.interface1 = btInterface
+Group7.interface2 = highspeedInterface
+# Fixed nodes F1 (placed at random map points, speed 0)
+Group5.groupID = f
+Group5.nrofHosts = 8
+Group5.bufferSize = 500M
+Group5.speed = 0, 0
+
+Events.nrof = 1
+Events1.class = MessageEventGenerator
+Events1.interval = 25,35
+Events1.size = 500k,1M
+Events1.hosts = 0,134
+Events1.prefix = [R01_;R02_;R03_;R04_;R05_;R06_;R07_;R08_;R09_;R10_;R11_;R12_;R13_;R14_;R15_;R16_;R17_;R18_;R19_;R20_]
+
+MovementModel.rngSeed = [1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20]
+MovementModel.worldSize = 4500, 3400
+MovementModel.warmup = 1000
+MapBasedMovement.nrofMapFiles = 4
+MapBasedMovement.mapFile1 = data/roads.wkt
+MapBasedMovement.mapFile2 = data/main_roads.wkt
+MapBasedMovement.mapFile3 = data/pedestrian_paths.wkt
+MapBasedMovement.mapFile4 = data/shops.wkt
+
+Report.nrofReports = 1
+Report.warmup = 0
+Report.report1 = MessageStatsReport
+
+# Baseline parameters (ONE defaults)
+ProphetRouter.secondsInTimeUnit = 30
+SprayAndWaitRouter.nrofCopies = 6
+SprayAndWaitRouter.binaryMode = true
+
+# Noisy mode: P(perceived level | true level) from the M-model
+# leave-one-session-out predictions (revision/reanalysis/level_confusion.py)
+BatonRelayRouter.confusion1 = 0.8414,0.0550,0.0009,0.1027
+BatonRelayRouter.confusion2 = 0.1908,0.5896,0.0231,0.1965
+BatonRelayRouter.confusion3 = 0.0417,0.2500,0.1458,0.5625
+BatonRelayRouter.confusion4 = 0.0182,0.1000,0.0091,0.8727
+BatonRelayRouter.resampleInterval = 120
+BatonRelayRouter.seed = [1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20]
+
+Optimization.cellSizeMult = 5
+Optimization.randomizeUpdateOrder = true

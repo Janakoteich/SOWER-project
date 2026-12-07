@@ -1,0 +1,2 @@
+Scenario.name = Prophet_run%%MovementModel.rngSeed%%
+Group.router = ProphetRouter

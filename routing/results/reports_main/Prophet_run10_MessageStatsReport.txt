@@ -1,0 +1,20 @@
+Message stats for scenario Prophet_run10
+sim_time: 43200.1000
+created: 1466
+started: 70830
+relayed: 42542
+aborted: 28287
+dropped: 39029
+removed: 0
+delivered: 834
+delivery_prob: 0.5689
+response_prob: 0.0000
+overhead_ratio: 50.0096
+latency_avg: 5552.6508
+latency_med: 4482.3000
+hopcount_avg: 2.6775
+hopcount_med: 2
+buffertime_avg: 3511.8265
+buffertime_med: 1065.9000
+rtt_avg: NaN
+rtt_med: NaN

@@ -1,0 +1,2 @@
+Scenario.name = Epidemic_run%%MovementModel.rngSeed%%
+Group.router = EpidemicRouter

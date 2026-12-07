@@ -1,0 +1,20 @@
+Message stats for scenario Epidemic_run20
+sim_time: 43200.1000
+created: 1463
+started: 74904
+relayed: 43901
+aborted: 30998
+dropped: 39218
+removed: 0
+delivered: 815
+delivery_prob: 0.5571
+response_prob: 0.0000
+overhead_ratio: 52.8663
+latency_avg: 5668.4141
+latency_med: 4626.1000
+hopcount_avg: 3.5963
+hopcount_med: 3
+buffertime_avg: 4453.6525
+buffertime_med: 1621.4000
+rtt_avg: NaN
+rtt_med: NaN

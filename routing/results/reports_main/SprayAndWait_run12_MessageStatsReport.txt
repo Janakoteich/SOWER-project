@@ -1,0 +1,20 @@
+Message stats for scenario SprayAndWait_run12
+sim_time: 43200.1000
+created: 1473
+started: 21020
+relayed: 8141
+aborted: 12877
+dropped: 6351
+removed: 0
+delivered: 1031
+delivery_prob: 0.6999
+response_prob: 0.0000
+overhead_ratio: 6.8962
+latency_avg: 4422.9386
+latency_med: 3473.2000
+hopcount_avg: 2.1048
+hopcount_med: 2
+buffertime_avg: 10162.6326
+buffertime_med: 8370.2000
+rtt_avg: NaN
+rtt_med: NaN

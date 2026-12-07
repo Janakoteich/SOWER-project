@@ -1,0 +1,2 @@
+Scenario.name = SprayAndWait_run%%MovementModel.rngSeed%%
+Group.router = SprayAndWaitRouter
